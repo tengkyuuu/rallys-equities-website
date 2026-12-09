@@ -46,6 +46,29 @@ test('the browser blocks injected markup that tries to run code (the classic XSS
   expect(issues.cspViolations.length).toBeGreaterThan(0);
 });
 
+test('the editor sanitisers clean markup nested inside tags they unwrap, without running it', async ({ page }) => {
+  await marketDown(page);
+  await page.goto('/admin');
+  await page.waitForFunction(() => 'RE_API' in window);
+  const out = await page.evaluate(() => {
+    type Api = { sanitizeFragment(h: string): string; sanitizePost(h: string): string };
+    const api = (window as unknown as { RE_API: Api }).RE_API;
+    const inputs = [
+      '<font><img src=x onerror="window.__fired = 1">kept</font>',
+      '<x><a href="javascript:alert(1)" onclick="x()">link</a></x>',
+      '<x><y><meta http-equiv="refresh" content="0;url=https://example.com"><style>body{display:none}</style></y></x>',
+      '<section><iframe srcdoc="<script>alert(1)</script>"></iframe><b onmouseover="x()">bold</b></section>',
+    ];
+    return inputs.flatMap((h) => [api.sanitizeFragment(h), api.sanitizePost(h)]);
+  });
+  await page.waitForTimeout(300); // give any image error handler time to fire
+  for (const r of out) expect(r).not.toMatch(/onerror|onclick|onmouseover|javascript:|<meta|<style|<iframe|srcdoc/i);
+  expect(out[0]).toBe('kept');
+  expect(out[2]).toBe('<a>link</a>');
+  expect(out[7]).toBe('<b>bold</b>');
+  expect(await page.evaluate(() => (window as unknown as { __fired?: number }).__fired)).toBeUndefined();
+});
+
 test('blog bodies are sanitised on the server: no scripts, handlers or javascript: links', async ({ page, request }) => {
   const html = await (await request.get('/blog/kse-100-outlook-q3')).text();
   const body = html.slice(html.indexOf('class="blog-post"'), html.indexOf('class="post-share"'));

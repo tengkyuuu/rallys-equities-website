@@ -254,8 +254,14 @@ Deno.serve(async (req) => {
     if (body.action === "revoke") {
       if (!body.id) return json({ error: "Missing invite id." }, 400);
       const { data: inv } = await admin.from("invites").select("*").eq("id", body.id).maybeSingle();
-      if (inv && !inv.accepted_at && inv.auth_user_id)
-        await admin.auth.admin.deleteUser(inv.auth_user_id).catch(() => {});
+      if (inv && !inv.accepted_at && inv.auth_user_id && inv.auth_user_id !== user.id) {
+        // Only delete a login that was never activated: a stale invite row must not
+        // remove an active editor or an owner (that's what "remove" and its guards are for).
+        const { data: target } = await admin.auth.admin.getUserById(inv.auth_user_id);
+        const u = target?.user;
+        if (u && !u.email_confirmed_at && !u.confirmed_at && !isOwner({ email: u.email }))
+          await admin.auth.admin.deleteUser(u.id).catch(() => {});
+      }
       await admin.from("invites").delete().eq("id", body.id);
       return json({ ok: true });
     }
@@ -318,7 +324,11 @@ Deno.serve(async (req) => {
     // clear any prior pending invite rows for this email
     await admin.from("invites").delete().eq("email", email).is("accepted_at", null);
 
-    const redirectTo = body.redirectTo || Deno.env.get("SITE_URL") || undefined;
+    // The invite link carries a login token, so only send it to the site's own set-password page.
+    const askedRedirect = typeof body.redirectTo === "string" ? body.redirectTo : "";
+    const redirectTo = /^https:\/\/([a-z0-9-]+\.)*rallysequities\.com\/set-password$/i.test(askedRedirect)
+      ? askedRedirect
+      : Deno.env.get("SITE_URL") || undefined;
     const { data: linkData, error: linkErr } = await admin.auth.admin.generateLink({
       type: "invite",
       email,
