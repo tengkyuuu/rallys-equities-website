@@ -43,7 +43,9 @@ Get an email the moment someone submits. This needs a free email-sending account
 2. Paste the contents of
    [`supabase/functions/notify-submission/index.ts`](../supabase/functions/notify-submission/index.ts)
    → **Deploy**.
-   *(Prefer the CLI? `supabase functions deploy notify-submission --no-verify-jwt`.)*
+   *(Prefer the CLI? `supabase functions deploy notify-submission`. Keep **Verify JWT**
+   on: the function relies on it to reject forged callers, and the database webhook sends
+   a valid service-role token.)*
 3. Open the function → **Secrets** (or Settings) → add:
    - `RESEND_API_KEY` = your `re_…` key
    - `NOTIFY_TO` = where alerts go, e.g. `hello@rallysequities.com`
