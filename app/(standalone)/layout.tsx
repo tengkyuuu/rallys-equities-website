@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { connection } from 'next/server';
 import type { ReactNode } from 'react';
+import '@/styles/fonts.css';
 
 /* Root layout for pages that stand alone, outside the site chrome (invite / password
    set-up). Moving between root layouts is a full page load, so their styles stay apart.
@@ -11,17 +12,12 @@ import type { ReactNode } from 'react';
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 
-const FONTS =
-  'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
-
 export default async function StandaloneLayout({ children }: { children: ReactNode }) {
   await connection();
   return (
     <html lang="en">
       <head>
         <link rel="icon" href="/assets/img/logo.png" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link href={FONTS} rel="stylesheet" />
       </head>
       <body>{children}</body>
     </html>

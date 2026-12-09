@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { headers } from 'next/headers';
 
+import '@/styles/fonts.css';
 import '@/styles/links.css';
 import '@/styles/base.css';
 import '@/styles/layout.css';
@@ -49,11 +50,18 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#05101E' };
 
-const FONTS =
-  'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap';
+/* Fonts are self-hosted (styles/fonts.css); preload the latin files the first screen uses. */
+const FONT_PRELOADS = [
+  '/assets/fonts/cormorant-garamond-co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2',
+  '/assets/fonts/plus-jakarta-sans-LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2',
+];
 
-/* Dark is the default theme; apply a saved "light" choice before first paint so there's no flash. */
-const THEME_INIT = `try{if(localStorage.getItem('re-theme')==='light')document.body.classList.add('light')}catch(e){}`;
+/* Dark is the default theme; apply a saved "light" choice before first paint so there's no flash.
+   On /admin, also hold the preloader (which otherwise lifts on a CSS timer, see immersive.css)
+   for the editor's boot narrator. */
+const THEME_INIT =
+  `try{if(localStorage.getItem('re-theme')==='light')document.body.classList.add('light')}catch(e){}` +
+  `if(location.pathname.indexOf('/admin')===0)document.body.classList.add('pl-hold')`;
 
 /* Body order matters: the editor's saved keys for site chrome count elements from <body>
    (e.g. `site.body1-nav1-…`), so the chrome below keeps the original document order. */
@@ -64,10 +72,10 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="en">
       <head>
-        <link rel="preload" as="image" href="/assets/img/page-title.jpg" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href={FONTS} rel="stylesheet" />
+        <link rel="preload" as="image" href="/assets/img/page-title.webp" />
+        {FONT_PRELOADS.map((href) => (
+          <link key={href} rel="preload" as="font" type="font/woff2" href={href} crossOrigin="" />
+        ))}
         <JsonLd data={ORGANIZATION_LD} />
         <JsonLd data={WEBSITE_LD} />
         <ContentHead content={content} />

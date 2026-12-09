@@ -21,6 +21,8 @@ export type MarketResponse = {
   indices: { KSE100?: IndexInfo; KSE30?: IndexInfo; KMI30?: IndexInfo; ALLSHR?: IndexInfo };
   stocks?: Record<string, StockRow>;
   delayed?: boolean;
+  /** the feed is switched off (PSX_MARKET_DATA unset): no prices until it is enabled */
+  disabled?: boolean;
 };
 
 /** 'loading' until the first answer · 'live' once real data arrived · 'down' if it never did */

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { connection } from 'next/server';
+import '@/styles/fonts.css';
 import '@/styles/not-found.css';
 
 export const metadata: Metadata = {
@@ -8,19 +9,13 @@ export const metadata: Metadata = {
   icons: { icon: { url: '/assets/img/favicon.png', type: 'image/png' } },
 };
 
-const FONTS =
-  'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap';
-
 /** 404 for any URL that matches no route. Standalone, like the original 404.html.
     Rendered per request so Next's scripts carry the CSP nonce (see proxy.ts). */
 export default async function GlobalNotFound() {
   await connection();
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link href={FONTS} rel="stylesheet" />
-      </head>
+      <head></head>
       <body>
         <div className="wrap">
           <div className="lm">RE</div>
