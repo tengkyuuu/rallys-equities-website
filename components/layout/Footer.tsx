@@ -54,7 +54,8 @@ export default function Footer() {
           {/* Mirrors the services actually shown in the nav — see FOOTER_COLUMNS. */}
           {FOOTER_COLUMNS.map((col) => (
             <div className="fc2" key={col.label}>
-              <h5>{col.label}</h5>
+              {/* h5 keeps the editor's saved keys; aria-level gives the outline its real level */}
+              <h5 aria-level={3}>{col.label}</h5>
               <ul>
                 {col.links.map((l) => (
                   <li key={l.label}>

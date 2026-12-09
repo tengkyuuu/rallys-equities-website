@@ -84,7 +84,9 @@ const CACHE = { 'Cache-Control': 's-maxage=60, stale-while-revalidate=300' };
 const PSX_ENABLED = process.env.PSX_MARKET_DATA === 'enabled';
 
 export async function GET() {
-  if (!PSX_ENABLED) return NextResponse.json({ error: 'Market data is not available yet' }, { status: 502, headers: CACHE });
+  // A deliberate "off" is not an upstream failure: answer 200 so browsers don't log an
+  // error on every page, and tell the widgets to stop polling.
+  if (!PSX_ENABLED) return NextResponse.json({ indices: {}, disabled: true } satisfies MarketResponse, { headers: CACHE });
   try {
     const [raw, intr, stocks, secMap] = await Promise.all([
       Promise.all(SYMBOLS.map(async (sym) => [sym, await psx('eod/' + sym).catch(() => null)] as const)),

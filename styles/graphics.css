@@ -1,6 +1,6 @@
 /* ══ GRAPHICS & ANIMATION LAYER (live-site assets) ══ */
-/* Photo page heroes — page-title.jpg under the existing gradient */
-.phero::before{content:'';position:absolute;inset:0;background:url('/assets/img/page-title.jpg') center/cover no-repeat;opacity:.5;animation:heroZoom 22s ease-in-out infinite alternate;will-change:transform}
+/* Photo page heroes — page-title.webp under the existing gradient */
+.phero::before{content:'';position:absolute;inset:0;background:url('/assets/img/page-title.webp') center/cover no-repeat;opacity:.5;animation:heroZoom 22s ease-in-out infinite alternate;will-change:transform}
 @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.09)}}
 .phero-bull::before{background-image:url('/assets/img/shape-13.webp');opacity:.55}
 /* Image cards with theme-style shine sweep + lift */
@@ -51,7 +51,7 @@
 .rv.vis{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.phero::before{animation:none}.float-bob{animation:none}}
 /* Home hero photo underlay */
-.hero-photo{position:absolute;inset:0;z-index:0;background:url('/assets/img/page-title.jpg') center/cover no-repeat;opacity:.32;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 72%,transparent 100%)}
+.hero-photo{position:absolute;inset:0;z-index:0;background:url('/assets/img/page-title.webp') center/cover no-repeat;opacity:.32;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 72%,transparent 100%)}
 /* Real logo */
 .lm-img{width:44px;height:44px;border-radius:9px;background:#F6F2EA;border:1px solid color-mix(in srgb, var(--au) 40%, transparent);display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:4px}
 .lm-img img{max-width:100%;max-height:100%;object-fit:contain;display:block}

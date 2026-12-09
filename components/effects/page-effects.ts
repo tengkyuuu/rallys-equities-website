@@ -12,8 +12,19 @@ const REVEAL = '.svc-card,.reg-card,.fc,.how-step,.testi,.sc2,.calc-card,.ctc-ca
 const STAGGER =
   '.svc-grid,.reg-grid,.feat-band,.how-steps,.testi-grid,.stats-band,.reg-strip,.calc-grid,.ctc-grid,.loc-grid,.faq-list,.perf-grid';
 
+/* The preloader can lift before hydration (on its CSS timer, see immersive.css). Content the visitor is
+   already looking at then stays put instead of blinking out to fade back in. */
+let firstRun = true;
+
 export function initReveal(root: ParentNode = document): Cleanup {
-  root.querySelectorAll(REVEAL).forEach((el) => el.classList.add('rv'));
+  const pre = document.getElementById('preloader');
+  // lifted (or lifting) on its CSS timer, or dismissed by SiteEffects
+  const seen = firstRun && !!pre && (pre.classList.contains('done') || Number(getComputedStyle(pre).opacity) < 1);
+  firstRun = false;
+  // measure everything before adding any class, so the loop doesn't force a reflow per element
+  const els = [...root.querySelectorAll(REVEAL)];
+  const keep = els.map((el) => !!seen && el.getBoundingClientRect().top < innerHeight);
+  els.forEach((el, i) => keep[i] || el.classList.add('rv'));
   root.querySelectorAll(STAGGER).forEach((g) => {
     [...g.children].forEach((c, i) => {
       if (c.classList.contains('rv')) (c as HTMLElement).style.setProperty('--rvd', Math.min(i * 70, 420) + 'ms');

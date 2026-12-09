@@ -22,10 +22,12 @@ export const useMarket = () => useContext(MarketCtx);
 /** true once real index data has arrived */
 export const isLive = (m: MarketState): m is MarketState & { data: MarketResponse } => m.mode === 'live' && !!m.data?.indices.KSE100;
 
-async function fetchMarket(): Promise<MarketResponse | null> {
+/** `'off'` when the feed is switched off server-side: no point asking again. */
+async function fetchMarket(): Promise<MarketResponse | null | 'off'> {
   try {
     const r = await fetch('/api/market', { signal: AbortSignal.timeout(6000) });
     const j = r.ok ? ((await r.json()) as MarketResponse) : null;
+    if (j?.disabled) return 'off';
     return j?.indices?.KSE100 && j.indices.KSE100.current > 0 ? j : null;
   } catch {
     return null;
@@ -38,16 +40,18 @@ export default function MarketProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let alive = true;
     const load = async () => {
-      const j = await fetchMarket();
+      const res = await fetchMarket();
       if (!alive) return;
+      if (res === 'off') clearInterval(iv);
+      const j = res === 'off' ? null : res;
       setState((s) =>
         j
           ? { mode: 'live', data: j, updatedAt: Date.now() }
           : { mode: s.mode === 'live' ? 'live' : 'down', data: s.data, updatedAt: Date.now() },
       );
     };
-    load();
     const iv = setInterval(load, 60_000);
+    load();
     return () => {
       alive = false;
       clearInterval(iv);
