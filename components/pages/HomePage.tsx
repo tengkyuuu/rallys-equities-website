@@ -16,7 +16,7 @@ import AppBanners from '@/components/home/AppBanners';
 /**
  * The home page, top to bottom. The ORDER and number of top-level elements matter: the
  * client's saved editor edits are keyed by position (README → Content editing). Add new
- * sections only at the end, and never wrap these in an extra element.
+ * sections only at the end, and never wrap these in an extra element.......
  */
 export default function HomePage() {
   return (
