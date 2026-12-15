@@ -1,0 +1,43 @@
+/* StocksPK app banners — home-page carousel (components/home/AppBanners.tsx).
+   Frame look comes from .imgwrap (rounded card, shadow, shine); this file adds the track,
+   arrows and dots. Colours use the theme variables, so it works in dark and light (body.light). */
+.appb{padding-top:0}
+.appb-frame{max-width:1180px;margin:0 auto;line-height:0}
+/* .imgwrap darkens the bottom edge of images; the banners are artwork, so keep them clean */
+.appb-frame::after{display:none}
+.appb-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;outline:none}
+.appb-track::-webkit-scrollbar{display:none}
+.appb-track:focus-visible{outline:2px solid var(--au);outline-offset:-2px;border-radius:18px}
+.appb-slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.appb-slide a{display:block}
+.appb-slide img{width:100%;height:auto;display:block;user-select:none}
+/* the shine/zoom hover from .imgwrap would fight the swipe — keep the artwork still */
+.appb-frame:hover .appb-slide img{transform:none}
+
+.appb-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid color-mix(in srgb,#fff 35%,transparent);background:rgba(5,16,30,.55);color:#F6F2EA;cursor:pointer;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .25s ease,border-color .25s ease,opacity .25s ease}
+.appb-arrow:hover{background:rgba(5,16,30,.82);border-color:var(--au2)}
+.appb-arrow:focus-visible{outline:2px solid var(--au2);outline-offset:2px}
+.appb-prev{left:14px}
+.appb-next{right:14px}
+
+.appb-dots{position:absolute;left:0;right:0;bottom:12px;z-index:3;display:flex;justify-content:center;gap:8px;line-height:0}
+.appb-dots button{width:9px;height:9px;padding:0;border-radius:100px;border:0;background:rgba(246,242,234,.55);cursor:pointer;
+  box-shadow:0 0 0 1px rgba(5,16,30,.35);transition:width .3s var(--lux-ease,ease),background .3s ease}
+.appb-dots button.on{width:26px;background:var(--au2)}
+.appb-dots button:focus-visible{outline:2px solid var(--au2);outline-offset:3px}
+
+@media(max-width:900px){
+  .appb{padding-left:20px;padding-right:20px}
+}
+@media(max-width:640px){
+  .appb{padding-left:14px;padding-right:14px}
+  /* the banner text is part of the image, so give the picture the full width and drop the arrows (swipe + dots remain) */
+  .appb-arrow{display:none}
+  .appb-dots{bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .appb-track{scroll-behavior:auto}
+  .appb-dots button,.appb-arrow{transition:none}
+}
