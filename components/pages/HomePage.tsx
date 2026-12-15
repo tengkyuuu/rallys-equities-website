@@ -12,7 +12,7 @@ import StatsBand from '@/components/home/StatsBand';
 import WhyChooseUs from '@/components/home/WhyChooseUs';
 import CtaBlock from '@/components/ui/CtaBlock';
 import LuxDivider from '@/components/ui/LuxDivider';
-
+import AppBanners from '@/components/home/AppBanners';
 /**
  * The home page, top to bottom. The ORDER and number of top-level elements matter: the
  * client's saved editor edits are keyed by position (README → Content editing). Add new
@@ -24,11 +24,14 @@ export default function HomePage() {
       <Hero />
       <StatsBand />
       <FeatureBand />
+       <AppBanners />
       <ServicesPreview />
       <LuxDivider />
       <HowItWorks />
       <WhyChooseUs />
+      
       <Skyline />
+     
       <LuxDivider />
       <Performers />
       <Regulatory />
