@@ -2,6 +2,12 @@ node_modules/
 data/
 .env
 .env.local
+.env.*
+!.env.example
+
+# Local copies of the (encrypted) database backups — never commit them to this public repo
+backup-test/
+*.gpg
 
 # Local tooling & verification artifacts
 scrape/

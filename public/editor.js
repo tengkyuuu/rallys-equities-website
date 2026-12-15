@@ -904,7 +904,9 @@ function subCard(r){
     h('span',{class:'re-switch'}));
 
   const metaBits=[];
-  if(d.email)metaBits.push(h('a',{class:'re-sub2-metabit',href:'mailto:'+d.email},icon('mail',12),d.email));
+  // Visitor-typed: only a plain address may become a mailto link ("a@b.com?bcc=..." would add recipients).
+  const mailTo=typeof d.email==='string'&&/^[^\s@?&#%,;]+@[^\s@?&#%,;]+$/.test(d.email)?'mailto:'+d.email:'';
+  if(d.email)metaBits.push(mailTo?h('a',{class:'re-sub2-metabit',href:mailTo},icon('mail',12),d.email):h('span',{class:'re-sub2-metabit'},icon('mail',12),String(d.email)));
   const phone=d.phone||d.mobile;
   if(phone)metaBits.push(h('a',{class:'re-sub2-metabit',href:'tel:'+phone},icon('phone',12),phone));
   if(d.source)metaBits.push(h('span',{class:'re-sub2-metabit re-sub2-src'},'via '+d.source));
@@ -940,7 +942,7 @@ function subCard(r){
       h('div',{class:'re-sub2-foot'},
         sw,
         h('div',{class:'re-sub2-foot-r'},
-          d.email?h('a',{class:'re-btn re-btn-ghost re-btn-sm',href:'mailto:'+d.email+'?subject='+encodeURIComponent('Re: your message to Rallys Equities')},icon('mail',13),'Reply'):'',
+          mailTo?h('a',{class:'re-btn re-btn-ghost re-btn-sm',href:mailTo+'?subject='+encodeURIComponent('Re: your message to Rallys Equities')},icon('mail',13),'Reply'):'',
           h('button',{class:'re-sub-del',onclick:async()=>{ if(!(await reConfirm('This permanently deletes this submission.',{title:'Delete submission?',okLabel:'Delete',danger:true})))return; try{ await Store.deleteSubmission(r.id); card.remove(); subsData=subsData.filter(x=>x.id!==r.id); updateNavBadge(); toast('Submission deleted'); }catch(e){ toast('Delete failed: '+e.message,'err'); } }}, icon('trash',13),'Delete')))));
   return card;
 }

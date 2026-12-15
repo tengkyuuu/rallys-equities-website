@@ -39,7 +39,9 @@ const INLINE_TAGS = new Set(['B', 'I', 'EM', 'STRONG', 'BR', 'SPAN', 'A', 'SUP',
 const POST_TAGS = new Set([...INLINE_TAGS, 'P', 'H2', 'H3', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'IMG', 'DIV', 'FIGURE', 'FIGCAPTION']);
 
 function clean(html: unknown, allow: Set<string>, post: boolean) {
-  const tmp = document.createElement('div');
+  /* Parse in an inert document: in the live page, <img onerror> etc. would load and fire
+     before the walk below removes them. */
+  const tmp = document.implementation.createHTMLDocument('').createElement('div');
   tmp.innerHTML = String(html ?? '');
   const onlyColor = (v: string | null) => {
     const m = /(?:^|;)\s*color\s*:\s*([^;]+)/i.exec(v || '');
@@ -58,6 +60,7 @@ function clean(html: unknown, allow: Set<string>, post: boolean) {
         continue;
       }
       if (!allow.has(tag)) {
+        walk(n); // clean the children before unwrapping: the loop above won't revisit them
         const p = n.parentNode!;
         while (n.firstChild) p.insertBefore(n.firstChild, n);
         p.removeChild(n);
