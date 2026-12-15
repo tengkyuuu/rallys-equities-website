@@ -41,7 +41,3 @@
   .appb-track{scroll-behavior:auto}
   .appb-dots button,.appb-arrow{transition:none}
 }
-.appb {
-  margin-top: 34px; /* ya apni marzi ki value, e.g. 32px / 2rem */
-  padding-top: 0;
-}

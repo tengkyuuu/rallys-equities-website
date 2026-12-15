@@ -18,13 +18,13 @@ type Banner = { src: string; alt: string; width: number; height: number; href?: 
 
 const BANNERS: Banner[] = [
   {
-    src: '/assets/img/stockspk-learning.webp',
+    src: '/assets/img/learning.webp',
     alt: 'StocksPK — from days to minutes, a smarter way to access the stock market. Capital Market Learning Program. Scan to download the StocksPK app.',
     width: 1920,
     height: 976,
   },
   {
-    src: '/assets/img/stockspk-investors.webp',
+    src: '/assets/img/investors.webp',
     alt: 'StocksPK — built for a new generation of investors. Download the StocksPK app from Google Play or the App Store.',
     width: 1280,
     height: 651,
