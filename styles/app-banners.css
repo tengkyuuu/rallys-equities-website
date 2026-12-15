@@ -1,7 +1,7 @@
 /* StocksPK app banners — home-page carousel (components/home/AppBanners.tsx).
    Frame look comes from .imgwrap (rounded card, shadow, shine); this file adds the track,
    arrows and dots. Colours use the theme variables, so it works in dark and light (body.light). */
-.appb{padding-top:0}
+/* top/bottom spacing is the standard .sec-sm 52px, so it sits apart from the feature band above */
 .appb-frame{max-width:1180px;margin:0 auto;line-height:0}
 /* .imgwrap darkens the bottom edge of images; the banners are artwork, so keep them clean */
 .appb-frame::after{display:none}
